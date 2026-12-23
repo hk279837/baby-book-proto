@@ -1,6 +1,6 @@
 /* Baby Book service worker: caches the app shell so it opens in Airplane Mode.
    Same-origin only. No network calls to anywhere else. */
-const CACHE = "baby-book-shell-v3";
+const CACHE = "baby-book-shell-v4";
 const CORE = [
   "./",
   "./index.html",
