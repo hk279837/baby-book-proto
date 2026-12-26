@@ -1,6 +1,6 @@
 {
-  "name": "Baby Book",
-  "short_name": "Baby Book",
+  "name": "Hearth",
+  "short_name": "Hearth",
   "description": "A private space for invited family.",
   "start_url": "./",
   "scope": "./",
