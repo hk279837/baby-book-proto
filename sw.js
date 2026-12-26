@@ -1,6 +1,6 @@
 /* Baby Book service worker: caches the app shell so it opens in Airplane Mode.
    Same-origin only. No network calls to anywhere else. */
-const CACHE = "baby-book-shell-v4";
+const CACHE = "baby-book-shell-v5";
 const CORE = [
   "./",
   "./index.html",
@@ -17,7 +17,6 @@ self.addEventListener("install", (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       await cache.addAll(CORE);
-      // Discover the hashed build assets referenced by index.html and cache them too.
       try {
         const res = await fetch("./index.html", { cache: "reload" });
         const html = await res.text();
