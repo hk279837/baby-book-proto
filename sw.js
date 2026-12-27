@@ -1,6 +1,6 @@
 /* Family space service worker: caches the app shell so it opens in Airplane Mode.
    Same-origin only. Never caches authenticated API responses. */
-const CACHE = "baby-book-shell-v7";
+const CACHE = "baby-book-shell-v8";
 const CORE = [
   "./",
   "./index.html",
