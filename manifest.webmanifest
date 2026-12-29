@@ -1,7 +1,7 @@
 {
   "name": "Hearth",
   "short_name": "Hearth",
-  "description": "A private space for invited family.",
+  "description": "A private space for your family.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

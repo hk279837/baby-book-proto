@@ -1,6 +1,6 @@
 /* Family space service worker: caches the app shell so it opens in Airplane Mode.
    Same-origin only. Never caches authenticated API responses. */
-const CACHE = "baby-book-shell-v11";
+const CACHE = "baby-book-shell-v12";
 const CORE = [
   "./",
   "./index.html",
@@ -48,6 +48,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Data and sign-in calls are never cached. A preview that serves the API from the app's own origin
+  // would otherwise get stale rows back, such as a request that has just been sent.
+  if (/\/(rest|auth|storage|functions|realtime)\/v\d+\//.test(url.pathname)) return;
 
   if (req.mode === "navigate") {
     event.respondWith(
